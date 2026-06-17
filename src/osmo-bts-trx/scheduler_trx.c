@@ -576,6 +576,22 @@ int trx_sched_clock(struct gsm_bts *bts, uint32_t fn)
 
 	/* check for max clock skew */
 	if (elapsed_fn > MAX_FN_SKEW || elapsed_fn < -MAX_FN_SKEW) {
+		/* If the transceiver reports an FN far BEHIND our local timer
+		 * (elapsed_fn < 0) while far more wall-clock time elapsed than its FN
+		 * advance accounts for (error_us_since_clk large positive), then its
+		 * clock has stalled and this CLCK.ind carries a stale (outdated) frame
+		 * number.  Acting on a stale indication would drag the scheduler backwards
+		 * and corrupt lchan-internal state(s).  Treat this as a fatal condition
+		 * and shut down -- same rationale as the "PC clock skew too high"
+		 * check in trx_fn_timer_cb(). */
+		if (elapsed_fn < 0 &&
+		    error_us_since_clk > (int64_t)GSM_TDMA_FN_DURATION_uS * MAX_FN_SKEW) {
+			LOGP(DL1C, LOGL_FATAL, "Stale CLCK.ind: fn=%u is %"PRId64" us behind\n",
+			     fn, error_us_since_clk);
+			osmo_timerfd_disable(&tcs->fn_timer_ofd);
+			bts_shutdown(bts, "TRX clock skew too high");
+			return -1;
+		}
 		LOGP(DL1C, LOGL_NOTICE, "GSM clock skew: old fn=%u, "
 			"new fn=%u\n", tcs->last_fn_timer.fn, fn);
 		return trx_setup_clock(bts, tcs, &tv_now, &interval, fn);
