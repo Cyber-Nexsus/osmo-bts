@@ -616,13 +616,20 @@ int trx_sched_clock(struct gsm_bts *bts, uint32_t fn)
 	/* too many frames have been processed already */
 	if (elapsed_fn < 0) {
 		struct timespec first = interval;
-		/* set clock to the time or last FN should have been
-		 * transmitted. */
+		/* set clock to the time our next FN has to be transmitted */
 		first.tv_nsec += (0 - elapsed_fn) * GSM_TDMA_FN_DURATION_nS;
 		normalize_timespec(&first);
 		LOGP(DL1C, LOGL_NOTICE, "We were %d FN faster than TRX, compensating\n", -elapsed_fn);
-		/* set time to the time our next FN has to be transmitted */
 		osmo_timerfd_schedule(&tcs->fn_timer_ofd, &first, &interval);
+		/* Advance last_fn_timer.tv to the projected firing time of the rescheduled
+		 * timer (shifted back one interval).  osmo_timerfd_schedule() resets the
+		 * timerfd, discarding any accumulated expirations, so without this update
+		 * trx_fn_timer_cb() would measure elapsed_us all the way back to the previous
+		 * callback — spanning the deliberate delay or any OS stall that preceded us —
+		 * and falsely trip the clock skew threshold. */
+		tcs->last_fn_timer.tv = tv_now;
+		tcs->last_fn_timer.tv.tv_nsec += (0 - elapsed_fn) * GSM_TDMA_FN_DURATION_nS;
+		normalize_timespec(&tcs->last_fn_timer.tv);
 		return 0;
 	}
 
