@@ -621,13 +621,16 @@ static int l1sap_info_time_ind(struct gsm_bts *bts,
 
 	DEBUGPFN(DL1P, info_time_ind->fn, "Rx MPH_INFO time ind\n");
 
-	/* Calculate and check frame difference */
-	frames_expired = GSM_TDMA_FN_SUB(info_time_ind->fn, bts->gsm_time.fn);
+	/* Calculate and check frame difference.  On the first indication of a clock
+	 * epoch (e.g. the PHY just (re)started its TDMA FN) there is no previous FN to
+	 * diff against, so report no gap and account for no expired RACH slots. */
+	frames_expired = bts->gsm_time_valid ?
+		GSM_TDMA_FN_SUB(info_time_ind->fn, bts->gsm_time.fn) : 0;
+	bts->gsm_time_valid = true;
 	if (frames_expired > 1) {
-		if (bts->gsm_time.fn)
-			LOGPFN(DL1P, LOGL_ERROR, info_time_ind->fn,
-			     "Invalid condition detected: Frame difference is %"PRIu32"-%"PRIu32"=%u > 1!\n",
-			     info_time_ind->fn, bts->gsm_time.fn, frames_expired);
+		LOGPFN(DL1P, LOGL_ERROR, info_time_ind->fn,
+		     "Invalid condition detected: Frame difference is %"PRIu32"-%"PRIu32"=%u > 1!\n",
+		     info_time_ind->fn, bts->gsm_time.fn, frames_expired);
 	}
 
 	/* Update our data structures with the current GSM time */

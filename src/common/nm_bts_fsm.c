@@ -63,6 +63,9 @@ static void st_op_disabled_notinstalled_on_enter(struct osmo_fsm_inst *fi, uint3
 	bts->si_valid = 0;
 	bts->bsic_configured = false;
 	bts->bsic = 0xff; /* invalid value */
+	/* The PHY will (re)start its TDMA frame number on the next bring-up;
+	 * treat the first PH-TIME.ind as the start of a fresh clock epoch. */
+	bts->gsm_time_valid = false;
 	TALLOC_FREE(bts->mo.nm_attr);
 	bts_cbch_reset(bts);
 	bts_asci_notification_reset(bts);

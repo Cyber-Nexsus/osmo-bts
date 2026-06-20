@@ -337,6 +337,11 @@ struct gsm_bts {
 		uint8_t tc4_ctr;
 	} si;
 	struct gsm_time gsm_time;
+	/* false until the first PH-TIME.ind of the current clock epoch initializes
+	 * gsm_time; reset in st_op_disabled_notinstalled_on_enter().  Used to tell a
+	 * fresh clock start (PHY (re)started its TDMA FN, possibly from 0) apart from
+	 * a real frame-number gap in l1sap_info_time_ind(). */
+	bool gsm_time_valid;
 	/* frame number statistics (FN in PH-RTS.ind vs. PH-DATA.ind */
 	struct {
 		int32_t min;		/* minimum observed */
