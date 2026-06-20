@@ -31,7 +31,6 @@ void test_fn_sample(struct fn_sample *s, unsigned int len, uint8_t pchan, uint8_
 	int rc;
 	struct gsm_lchan *lchan;
 	unsigned int i;
-	unsigned int delta = 0;
 	uint8_t tsmap_result = 0;
 	uint32_t fn_prev = 0;
 	struct gsm_time gsm_time;
@@ -53,8 +52,7 @@ void test_fn_sample(struct fn_sample *s, unsigned int len, uint8_t pchan, uint8_
 				s[i].ss, s[i].fn, osmo_dump_gsmtime(&gsm_time), s[i].fn % 104, rc, s[i].fn - fn_prev);
 			fn_prev = s[i].fn;
 			tsmap_result |= (1 << s[i].ts);
-		} else
-			delta++;
+		}
 
 		/* If the test data set provides a return
 		 * code, we check that as well */
