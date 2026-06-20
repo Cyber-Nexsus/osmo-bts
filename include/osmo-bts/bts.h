@@ -184,9 +184,6 @@ struct gsm_bts {
 	/* Connected PCU version (if any) */
 	char pcu_version[MAX_VERSION_LENGTH];
 
-	/* maximum Tx power that the MS is permitted to use in this cell */
-	int ms_max_power;
-
 	/* how do we talk OML with this TRX? */
 	struct e1inp_sign_link *oml_link;
 	struct timespec oml_conn_established_timestamp;
