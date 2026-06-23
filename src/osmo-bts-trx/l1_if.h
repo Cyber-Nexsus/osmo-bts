@@ -39,6 +39,8 @@ enum {
 struct osmo_trx_clock_state {
 	/*! number of FN periods without TRX clock indication */
 	uint32_t fn_without_clock_ind;
+	/*! set to true once the first clock indication has been received */
+	bool clk_ind_received;
 	struct {
 		/*! last FN we processed based on FN period timer */
 		uint32_t fn;

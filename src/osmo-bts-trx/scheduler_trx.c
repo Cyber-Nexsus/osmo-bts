@@ -545,6 +545,19 @@ int trx_sched_clock(struct gsm_bts *bts, uint32_t fn)
 
 	clock_gettime(CLOCK_MONOTONIC, &tv_now);
 
+	/* First clock indication after (re)start: bootstrap the clock from whatever
+	 * FN the transceiver reports.  osmo-trx starts its frame counter from a
+	 * random value, so elapsed_fn and elapsed_us comparisons against the
+	 * zero-initialised last_fn_timer / last_clk_ind would be nonsensical and
+	 * would incorrectly trigger the stale-clock shutdown path. */
+	if (!tcs->clk_ind_received) {
+		LOGP(DL1C, LOGL_NOTICE, "GSM clock started: first CLCK.ind fn=%u\n", fn);
+		tcs->last_clk_ind.tv = tv_now;
+		tcs->last_clk_ind.fn = fn;
+		tcs->clk_ind_received = true;
+		return trx_setup_clock(bts, tcs, &tv_now, &interval, fn);
+	}
+
 	/* calculate elapsed time +fn since last timer */
 	elapsed_us = compute_elapsed_us(&tcs->last_fn_timer.tv, &tv_now);
 	elapsed_fn = compute_elapsed_fn(tcs->last_fn_timer.fn, fn);
