@@ -37,6 +37,7 @@
 #include <osmo-bts/phy_link.h>
 #include <osmo-bts/cbch.h>
 #include <osmo-bts/notification.h>
+#include <osmo-bts/paging.h>
 
 #define X(s) (1 << (s))
 
@@ -69,6 +70,7 @@ static void st_op_disabled_notinstalled_on_enter(struct osmo_fsm_inst *fi, uint3
 	TALLOC_FREE(bts->mo.nm_attr);
 	bts_cbch_reset(bts);
 	bts_asci_notification_reset(bts);
+	paging_reset(bts->paging_state);
 	if (bts->c0_power_red_db > 0)
 		bts_set_c0_pwr_red(bts, 0);
 
