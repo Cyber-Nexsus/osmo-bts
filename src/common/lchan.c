@@ -34,6 +34,7 @@
 #include <osmo-bts/bts_model.h>
 #include <osmo-bts/asci.h>
 #include <osmo-bts/ta_control.h>
+#include <osmo-bts/measurement.h>
 #include <errno.h>
 
 static const struct value_string lchan_s_names[] = {
@@ -223,6 +224,11 @@ void gsm_lchan_release(struct gsm_lchan *lchan, enum lchan_rel_act_kind rel_kind
 	}
 	/* reset all Abis related config: */
 	memset(&lchan->abis_ip, 0, sizeof(lchan->abis_ip));
+
+	/* Unconditionally reset measurement state to prevent stale
+	 * interf_meas_num/num_ul_meas from accumulating across an OML
+	 * link re-establishment (idle lchans skip RSL activation). */
+	lchan_meas_reset(lchan);
 
 	/* FIXME: right now we allow creating the rtp_socket even if chan is not
 	 * activated... Once we check for that, we can move this check at the
