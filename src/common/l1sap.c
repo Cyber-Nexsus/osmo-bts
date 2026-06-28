@@ -3013,6 +3013,8 @@ int l1sap_chan_act(struct gsm_bts_trx *trx, uint8_t chan_nr)
 					       lchan->ts->vamos.is_shadow ? "-shadow" : "");
 		OSMO_ASSERT(rc == 0);
 	}
+
+	lchan->ul_sacch_active = true;
 	return 0;
 }
 
@@ -3054,6 +3056,8 @@ int l1sap_chan_deact_sacch(struct gsm_bts_trx *trx, uint8_t chan_nr)
 
 	LOGPLCHAN(lchan, DL1C, LOGL_INFO, "Deactivating SACCH on channel %s\n",
 		  rsl_chan_nr_str(chan_nr));
+
+	lchan->ul_sacch_active = false;
 
 	return l1sap_chan_act_dact_modify(trx, chan_nr, PRIM_INFO_DEACTIVATE,
 		1);

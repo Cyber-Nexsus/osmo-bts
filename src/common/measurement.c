@@ -332,6 +332,11 @@ int lchan_new_ul_meas(struct gsm_lchan *lchan,
 			 gsm_lchans_name(lchan->state), lchan->meas.num_ul_meas, fn_mod);
 	}
 
+	/* No point buffering measurements when SACCH is deactivated: the drain
+	 * runs on SACCH timing, so the buffer would fill up and overflow. */
+	if (!lchan->ul_sacch_active)
+		return 0;
+
 	if (lchan->meas.num_ul_meas >= ARRAY_SIZE(lchan->meas.uplink)) {
 		LOGPLCFN(lchan, fn, DMEAS, LOGL_NOTICE,
 			 "no space for uplink measurement, num_ul_meas=%d, fn_mod=%u\n", lchan->meas.num_ul_meas,

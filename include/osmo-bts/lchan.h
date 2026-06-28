@@ -210,6 +210,7 @@ struct gsm_lchan {
 	 * want_dl_sacch_active indicates whether dl SACCH should be activated on CHAN ACT.
 	 */
 	bool want_dl_sacch_active;
+	bool ul_sacch_active; /* UL SACCH measurements active (cleared by RSL DEACT SACCH) */
 
 	/* Number of different GsmL1_Sapi_t used in osmo_bts_sysmo is 23.
 	 * Currently we don't share these headers so this is a magic number. */

@@ -68,6 +68,7 @@ void test_fn_sample(struct fn_sample *s, unsigned int len, uint8_t pchan, uint8_
 static void reset_lchan_meas(struct gsm_lchan *lchan)
 {
 	lchan->state = LCHAN_S_ACTIVE;
+	lchan->ul_sacch_active = true;
 	memset(&lchan->meas, 0, sizeof(lchan->meas));
 }
 
