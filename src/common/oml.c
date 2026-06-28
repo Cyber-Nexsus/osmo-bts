@@ -955,9 +955,16 @@ static int oml_rx_set_bts_attr(struct gsm_bts *bts, struct msgb *msg)
 			bts->interference.boundary[i] = -1 * boundary;
 		}
 	}
-	/* 9.4.24 Intave Parameter */
-	if (TLVP_PRES_LEN(&tp, NM_ATT_INTAVE_PARAM, 1))
-		bts->interference.intave = *TLVP_VAL(&tp, NM_ATT_INTAVE_PARAM);
+	/* 9.4.24 Intave Parameter (3GPP TS 52.021 §9.4.24: range 1..31) */
+	if (TLVP_PRES_LEN(&tp, NM_ATT_INTAVE_PARAM, 1)) {
+		uint8_t intave = *TLVP_VAL(&tp, NM_ATT_INTAVE_PARAM);
+		if (intave < 1 || intave > 31) {
+			LOGPFOH(DOML, LOGL_ERROR, foh,
+				"Intave Parameter %u out of range (1..31)\n", intave);
+			return oml_fom_ack_nack(msg, NM_NACK_PARAM_RANGE);
+		}
+		bts->interference.intave = intave;
+	}
 
 	/* 9.4.14 Connection Failure Criterion */
 	if (TLVP_PRES_LEN(&tp, NM_ATT_CONN_FAIL_CRIT, 1)) {
