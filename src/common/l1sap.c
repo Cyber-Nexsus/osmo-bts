@@ -595,7 +595,7 @@ static void l1sap_interf_meas_report(struct gsm_bts *bts)
 
 	if (bts->interference.intave == 0)
 		return;
-	if (bts->gsm_time.fn % period != 0)
+	if ((bts->gsm_time.fn + 1) % period != 0)
 		return;
 
 	llist_for_each_entry(trx, &bts->trx_list, list) {
