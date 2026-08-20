@@ -69,15 +69,15 @@ then
 fi
 
 dnl checks for libraries
-PKG_CHECK_MODULES(LIBOSMOCORE, libosmocore >= 1.13.0)
-PKG_CHECK_MODULES(LIBOSMOVTY, libosmovty >= 1.13.0)
-PKG_CHECK_MODULES(LIBOSMOGSM, libosmogsm >= 1.13.0)
-PKG_CHECK_MODULES(LIBOSMOCTRL, libosmoctrl >= 1.13.0)
-PKG_CHECK_MODULES(LIBOSMOCODEC, libosmocodec >= 1.13.0)
-PKG_CHECK_MODULES(LIBOSMOCODING, libosmocoding >= 1.13.0)
-PKG_CHECK_MODULES(LIBOSMOABIS, libosmoabis >= 2.1.0)
-PKG_CHECK_MODULES(LIBOSMOTRAU, libosmotrau >= 2.1.0)
-PKG_CHECK_MODULES(LIBOSMONETIF, libosmo-netif >= 1.7.0)
+PKG_CHECK_MODULES(LIBOSMOCORE, libosmocore >= 1.14.2)
+PKG_CHECK_MODULES(LIBOSMOVTY, libosmovty >= 1.14.2)
+PKG_CHECK_MODULES(LIBOSMOGSM, libosmogsm >= 1.14.2)
+PKG_CHECK_MODULES(LIBOSMOCTRL, libosmoctrl >= 1.14.2)
+PKG_CHECK_MODULES(LIBOSMOCODEC, libosmocodec >= 1.14.2)
+PKG_CHECK_MODULES(LIBOSMOCODING, libosmocoding >= 1.14.2)
+PKG_CHECK_MODULES(LIBOSMOABIS, libosmoabis >= 2.2.0)
+PKG_CHECK_MODULES(LIBOSMOTRAU, libosmotrau >= 2.2.0)
+PKG_CHECK_MODULES(LIBOSMONETIF, libosmo-netif >= 1.8.0)
 
 AC_MSG_CHECKING([whether to enable support for sysmobts calibration tool])
 AC_ARG_ENABLE(sysmobts-calib,

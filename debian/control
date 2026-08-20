@@ -7,9 +7,9 @@ Build-Depends: debhelper (>= 10),
                dh-autoreconf,
                autotools-dev,
                pkg-config,
-               libosmocore-dev (>= 1.13.0),
-               libosmo-abis-dev (>= 2.1.0),
-               libosmo-netif-dev (>= 1.7.0),
+               libosmocore-dev (>= 1.14.2),
+               libosmo-abis-dev (>= 2.2.0),
+               libosmo-netif-dev (>= 1.8.0),
                osmo-gsm-manuals-dev (>= 1.7.0)
 Standards-Version: 3.9.8
 Vcs-Browser: https://gitea.osmocom.org/cellular-infrastructure/osmo-bts

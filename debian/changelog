@@ -1,3 +1,49 @@
+osmo-bts (1.12.0) unstable; urgency=medium
+
+  [ Mychaela N. Falconia ]
+  * RTP: add vty configuration for twjit
+  * RTP: implement RTP socket abstraction layer
+  * RTP: use new abstraction layer instead of direct osmo_ortp
+  * RTP: add vty option for ortp vs twrtp selection
+  * RTP: make ortp optional at compile time
+  * remove bogons from src/osmo-bts-oc2g/Makefile.am
+
+  [ Thorkell Thorkelsson ]
+  * tch: fix RTP clock not ticking for unhandled payload types
+
+  [ Vadim Yanitskiy ]
+  * phy_link: phy_instance_link_to_trx(): add missing semicolon
+  * scheduler: trx_sched_is_sacch_fn(): fix returning non-bool
+  * phy_link: phy_{link,instance}_name(): fix shared static buffer
+  * tx_power: get_pa_drive_level_mdBm(): assert on out-of-range ARFCN
+  * osmo-bts-trx: check sscanf() result in NOMTXPOWER/SETPOWER handlers
+  * osmo-bts-trx: clean up log messages in response handlers
+  * l1sap: check_for_ciph_cmd(): add missing msgb length check
+  * bts_ctrl_commands: remove debugging leftover
+  * measurement: is_meas_complete(): fix fn_mod variable type
+  * osmo-bts-trx: rx_data_fn(): fix copy-paste in comment
+  * osmo-bts-trx: rx_rach_fn(): remove redundant fall-back
+  * bts_shutdown_fsm: fix spurious RAMP_COMPL events in WAIT_TRX_CLOSED
+  * struct trx_power_params: fix inaccurate comment
+  * osmo-bts-omldummy: properly report NM_ATT_IPACC_SUPP_FEATURES
+  * struct gsm_bts: drop unused ms_max_power
+  * tests/meas: remove unused 'delta'
+  * common: track whether gsm_time has been initialized
+  * osmo-bts-trx: shut down on stale clock indication from transceiver
+  * osmo-bts-trx: fix spurious shutdown on first CLCK.ind from osmo-trx
+  * osmo-bts-trx: fix spurious clock skew shutdown after self-compensation
+  * l1sap: fix duplicate RF RESOURCE INDICATION on clock bootstrap
+  * oml: validate Intave Parameter range in SET BTS ATTR
+  * common: flush paging queue in nm_bts_fsm's NOTINSTALLED on_enter
+  * common: stop buffering UL measurements when SACCH is deactivated
+  * common: reset lchan meas state in gsm_lchan_release()
+
+  [ Timur Davydov ]
+  * build: make linux/if_packet.h usage optional
+  * build: remove unused sys/timerfd.h include
+
+ -- Pau Espin Pedrol <pespin@sysmocom.de>  Thu, 20 Aug 2026 13:03:19 +0200
+
 osmo-bts (1.11.0) unstable; urgency=medium
 
   [ Pau Espin Pedrol ]
